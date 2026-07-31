@@ -31,7 +31,7 @@ import { Pill } from "@/components/ui/Pill";
 import { Reveal } from "@/components/ui/Reveal";
 import { Callout, StatPop, BackToTop } from "@/components/ui/CaseStudyPrimitives";
 import { ReadingProgress, CaseUtilityBar, ScrollSpyTOC, NextProjectCard } from "@/components/case-study/shared/CaseStudyChrome";
-import { NEXT_PROJECT } from "@/lib/data/work";
+import { NEXT_PROJECT } from "@/lib/data/work/case-studies";
 
 /* ------------------------------------------------------------------ */
 /* Content - sourced only from the approved case study                 */

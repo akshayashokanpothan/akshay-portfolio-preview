@@ -6,7 +6,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { COLORS, fontDisplay, fontBody, fontMono } from "@/lib/tokens";
 import { Reveal } from "@/components/ui/Reveal";
-import type { WorkItem } from "@/lib/data/work";
+import type { CaseStudy } from "@/lib/types";
 import { SbiYonoThumbnail, QuickbotThumbnail, BehanceThumbnail } from "@/components/home/ProjectThumbnails";
 
 const ILLUSTRATIONS = {
@@ -15,7 +15,7 @@ const ILLUSTRATIONS = {
   behance: BehanceThumbnail,
 } as const;
 
-export function ProjectCard({ study, index, compact = false }: { study: WorkItem; index: number; compact?: boolean }) {
+export function ProjectCard({ study, index, compact = false }: { study: CaseStudy; index: number; compact?: boolean }) {
   const [hover, setHover] = useState(false);
   const clickable = Boolean(study.href);
   const Illustration = study.illustration ? ILLUSTRATIONS[study.illustration] : null;
