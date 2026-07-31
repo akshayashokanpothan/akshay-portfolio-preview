@@ -1,7 +1,1 @@
-feat(ai-showcase): implement Epic 2 hybrid video/gallery layout
-
-- Restructured AIProducts component with custom VideoPlayer logic
-- Integrated fallback screenshots gallery layout
-- Reordered homepage narrative: Case Studies -> AI Products -> Other Works
-- Extracted OtherWorks into an independent component
-- Updated CTAs to Open Product, View Repository, Product Walkthrough
+other Projects CTA updates

@@ -30,19 +30,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     featured: true,
   },
   {
-    slug: "universal-ai",
-    href: null as unknown as undefined, // Type coercion to match type if null is allowed, wait, the type allows href?: string. If we want null, we can omit it. Let's omit href instead.
-    tag: "AI · Business intelligence",
-    title: "Universal AI: Data into Actionable Insights",
-    role: "Product Designer · FactWeavers",
-    timeline: "2025-26",
-    summary:
-      "A conversational AI experience for FactWeavers that lets users interact with business data in natural language, discover insights, and move from AI-generated responses toward reusable metrics and dashboards.",
-    impact: "Transformed complex BI workflows into a conversational AI experience for faster insight discovery and dashboard creation.",
-    thumbnail: "/projects/thumbnails/universai-ai-thumbnail.png",
-    thumbnailAlt: "FactWeavers Universal AI conversational analytics view generating a chart from a natural-language question.",
-  },
-  {
     slug: "quickbot",
     href: "/work/quickbot",
     tag: "Conversational commerce · AI",
@@ -54,9 +41,24 @@ export const CASE_STUDIES: CaseStudy[] = [
     impact: "A conceptual POC; not an official partnership or deployment.",
     thumbnail: "/projects/thumbnails/quickbot-thumbnail.png",
     thumbnailAlt: "Quickbot conversational e-commerce chatbot experience POC.",
+    external: true,
+  },
+  {
+    slug: "universal-ai",
+    href: "#",
+    tag: "AI · Business intelligence",
+    title: "Universal AI: Data into Actionable Insights",
+    role: "Product Designer · FactWeavers",
+    timeline: "2025-26",
+    summary:
+      "A conversational AI experience for FactWeavers that lets users interact with business data in natural language, discover insights, and move from AI-generated responses toward reusable metrics and dashboards.",
+    impact: "Transformed complex BI workflows into a conversational AI experience for faster insight discovery and dashboard creation.",
+    thumbnail: "/projects/thumbnails/universai-ai-thumbnail.png",
+    thumbnailAlt: "FactWeavers Universal AI conversational analytics view generating a chart from a natural-language question.",
   },
   {
     slug: "sbi-yono-login",
+    href: "https://www.behance.net/gallery/228270277/Revamping-the-SBI-YONO-Login-Interface-Case-Study",
     tag: "Fintech · UX case study",
     title: "Revamping the SBI YONO Login Experience",
     role: "Independent UX Case Study",
@@ -66,6 +68,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     impact: "An independent case study not commissioned or published by SBI.",
     thumbnail: "/projects/thumbnails/sbiyono-thumbnail.png",
     thumbnailAlt: "SBI YONO login experience redesign case study.",
+    external: true,
   },
   {
     slug: "behance",
