@@ -97,7 +97,7 @@ export function Hero() {
         <Container style={{ position: "relative" }}>
           <div style={{ display: "grid", gridTemplateColumns: "1.15fr 0.85fr", gap: 56, alignItems: "center" }} className="hero-grid">
             <Reveal>
-              <Eyebrow>Product designer · B2B SaaS &amp; AI</Eyebrow>
+              <Eyebrow>Product Designer</Eyebrow>
               <h1
                 style={{
                   fontFamily: fontDisplay,

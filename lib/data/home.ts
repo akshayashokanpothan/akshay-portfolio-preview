@@ -1,13 +1,13 @@
 import { HeroData } from "@/lib/types";
 
 export const HERO_DATA: HeroData = {
-  title: "I design enterprise software that survives contact with real data.",
-  subtitle: "Product Designer with 5+ years shaping AI-powered analytics platforms, data engineering tools, and enterprise SaaS from research to shipped systems.",
+  title: "I design complex systems and build working products to validate ideas.",
+  subtitle: "I bridge the gap between design and code. Using AI-assisted development, I turn complex requirements into shipped, validated products.",
   metrics: [
-    { value: "5+", label: "Years in product design", note: "B2B SaaS & AI" },
-    { value: "10+", label: "Enterprise platforms shipped", note: "Analytics, data tooling, HR" },
-    { value: "3", label: "AI-powered products", note: "Decision intelligence, docs, ATS" },
-    { value: "0→1", label: "End-to-end ownership", note: "Research through delivery" },
+    { value: "5+", label: "Years experience", note: "B2B SaaS & enterprise platforms" },
+    { value: "10+", label: "Platforms shipped", note: "Analytics, data tooling, HR" },
+    { value: "3", label: "AI products built", note: "Designed and developed end-to-end" },
+    { value: "0→1", label: "Zero-to-one launches", note: "Led from user research to delivery" },
   ],
   panelStats: [
     { label: "adoption_rate", value: "94.2%", trend: "+6.1" },
