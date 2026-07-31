@@ -8,7 +8,6 @@ import { CASE_STUDIES } from "@/lib/data/work/case-studies";
 
 export function CaseStudies() {
   const selected = CASE_STUDIES.filter((s) => s.featured);
-  const other = CASE_STUDIES.filter((s) => !s.featured);
   return (
     <section id="work" style={{ padding: "96px 0", scrollMarginTop: 80 }}>
       <Container>
@@ -25,24 +24,10 @@ export function CaseStudies() {
           ))}
         </div>
 
-        {other.length > 0 && (
-          <div style={{ marginTop: 80 }}>
-            <SectionHeading eyebrow="Other work" title="Additional projects & explorations" maxWidth={560} />
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginTop: 32 }} className="other-work-grid">
-              {other.map((s, i) => (
-                <ProjectCard study={s} index={i} key={s.slug} compact />
-              ))}
-            </div>
-          </div>
-        )}
       </Container>
       <style>{`
         @media (max-width: 860px) {
           .work-grid { grid-template-columns: 1fr !important; }
-          .other-work-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        }
-        @media (max-width: 560px) {
-          .other-work-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </section>

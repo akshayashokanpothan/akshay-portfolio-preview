@@ -5,6 +5,7 @@ import { COLORS, fontBody } from "@/lib/tokens";
 import { Hero } from "./Hero";
 import { CaseStudies } from "./CaseStudies";
 import { AIProducts } from "./AIProducts";
+import { OtherWorks } from "./OtherWorks";
 import { About } from "./About";
 import { DesignPhilosophy } from "./DesignPhilosophy";
 import { Experience } from "./Experience";
@@ -17,6 +18,7 @@ export function HomePage() {
       <Hero />
       <CaseStudies />
       <AIProducts />
+      <OtherWorks />
       <About />
       <DesignPhilosophy />
       <Experience />

@@ -35,6 +35,8 @@ export interface AIProduct {
   technologies: string[];
   contributions: string[];
   timeline?: string;
+  videoUrl?: string;
+  posterUrl?: string;
   gallery?: string[];
   links: {
     live?: string;
