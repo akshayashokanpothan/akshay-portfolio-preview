@@ -116,7 +116,7 @@ export function Hero() {
                 {HERO_DATA.subtitle}
               </p>
               <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-                <Button variant="accent" href="#work">View case studies</Button>
+                <Button variant="accent" href="#work">Explore case studies</Button>
                 <Button variant="secondary" href="#contact" icon={Mail}>Get in touch</Button>
               </div>
             </Reveal>

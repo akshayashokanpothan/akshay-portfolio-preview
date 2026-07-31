@@ -1,11 +1,1 @@
-feat(hero): reposition portfolio around design + AI-assisted product building
-
-Sprint 2 – Hero Evolution
-
-- Refined personal positioning
-- Improved Hero messaging and content hierarchy
-- Simplified headline and supporting copy
-- Preserved existing visual language
-- Preserved responsiveness and animations
-- Updated structured data layer
-- Production build verified successfully
+Hero CTA text update
