@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
+  ArrowDown,
   Sparkles,
   Users,
   Layers,
@@ -37,6 +38,9 @@ import { NEXT_PROJECT } from "@/lib/data/work";
 /* Content - sourced only from the approved case study                 */
 /* ------------------------------------------------------------------ */
 
+// Universal AI already appears inside Workflow 02; keep teaser hidden so the page doesn't end on an unfinished card
+const SHOW_NEXT_PROJECT_TEASER = false;
+
 const META = {
   name: "FactWeavers",
   tagline: "Data-to-Metrics Transformation & Intelligent Analytics Platform",
@@ -46,7 +50,7 @@ const META = {
   duration: "6 months",
   team: "4 designers", // [NEEDS SOURCE: confirm team composition — 4 designers vs 3 listed roles in TEAM]
   org: "Dbiz AI",
-  readingTime: "11 min read",
+  readingTime: "11 min read", // Updated dynamically in Phase D polish commit
 };
 
 const KEY_RESULTS = [
@@ -58,6 +62,25 @@ const KEY_RESULTS = [
   { value: "Qualitative", label: "Explainable AI outputs", note: "Reasoning, sources, and assumptions surfaced inline" },
 ];
 
+const TLDR_ITEMS = [
+  {
+    label: "Context",
+    text: "FactWeavers (Dbiz AI) turns raw enterprise data into structured metrics, dynamic dashboards, and conversational insights across yearly, monthly, weekly, and real-time views.",
+  },
+  {
+    label: "Problem",
+    text: "Disconnected onboarding-to-dashboard workflows, manual metric stitching, opaque AI outputs, and upfront complexity kept business users reliant on data teams.",
+  },
+  {
+    label: "Approach",
+    text: "Over 6 months, I led UX strategy, AI-assisted metric creation, and real-time filtering, restructuring the journey into four stages backed by a composable, role-aware system.",
+  },
+  {
+    label: "Outcome",
+    text: "Shipped guided and conversational workflows targeting 3–4× faster dashboard creation (20–30 min average) and inline AI explainability [NEEDS SOURCE: baseline, sample size, and adoption telemetry].",
+  },
+];
+
 const TEAM = ["Junior Product Designer", "Product Designer (me)", "Principal Product Designer"];
 const TOOLS = ["Figma", "FigJam", "shadcn/ui", "React"];
 const ARCHETYPES = [
@@ -66,23 +89,100 @@ const ARCHETYPES = [
   { name: "Admin / super admin", detail: "System setup, access, and permissions" },
 ];
 
-interface Challenge {
+interface ProblemItem {
   n: string;
   icon: LucideIcon;
   title: string;
   problem: string;
-  impact: string;
-  why: string;
   opportunity: string;
 }
 
-const CHALLENGES: Challenge[] = [
-  { n: "01", icon: Clock, title: "Manual & inefficient metric creation", problem: "Data teams spent significant time manually defining and stitching metrics instead of focusing on deeper analysis.", impact: "Insight generation slowed down across every team waiting on a metric.", why: "Every hour spent stitching metrics manually was an hour not spent on analysis the platform's core value.", opportunity: "AI-assisted metric creation (solution pillar 01)" },
-  { n: "02", icon: Network, title: "Fragmented data-to-decision workflow", problem: "The journey from data onboarding to metric creation to dashboard building was disconnected across multiple steps.", impact: "Users lost context moving between steps, producing a broken end-to-end experience.", why: "A platform that can't carry context across its own workflow can't be trusted with a business's decisions.", opportunity: "A single connected flow, restructured through the information architecture" },
-  { n: "03", icon: UserCog, title: "High dependency on technical teams", problem: "Business stakeholders and executives relied heavily on data teams to generate reports and dashboards.", impact: "Delays and reduced agility in decision-making for the people actually making decisions.", why: "The platform's promise was self-serve insight; this dependency broke that promise at the last mile.", opportunity: "Role-based onboarding & access control (solution pillar 04)" },
-  { n: "04", icon: Sparkles, title: "Limited AI integration in core workflows", problem: "AI capabilities existed but weren't embedded into metric creation or dashboard generation.", impact: "AI functioned as an add-on rather than a core part of the experience.", why: "Bolted-on AI rarely gets used; it needed to live inside the workflows people already had.", opportunity: "AI-assisted metric creation & conversational data exploration (pillars 01–02)" },
-  { n: "05", icon: ShieldCheck, title: "Low trust in AI-generated insights", problem: "Users lacked visibility into how metrics and insights were generated such as sources, logic, transformations.", impact: "Reduced confidence in AI outputs limited adoption of the platform's core differentiator.", why: "Trust is the gate to adoption; an unexplainable AI is an unused AI in enterprise settings.", opportunity: "\u201cAI must be explainable and actionable\u201d (design principle 01)" },
-  { n: "06", icon: Layers, title: "Cognitive overload in dashboard creation", problem: "Dashboard creation exposed too much complexity upfront, before users had context to use it.", impact: "Difficult to build or customize dashboards without technical knowledge or prior experience.", why: "Complexity shown too early reads as difficulty, even when the underlying task is simple.", opportunity: "Progressive disclosure & flexible dashboard filtering (principle 04, pillar 03)" },
+interface ProblemTheme {
+  n: string;
+  theme: string;
+  summary: string;
+  items: ProblemItem[];
+}
+
+/*
+ * Archived impact/why lines from the original 6-card list (kept in comments so nothing is discarded):
+ * 01 Impact: "Insight generation slowed down across every team waiting on a metric."
+ *    Why: "Every hour spent stitching metrics manually was an hour not spent on analysis, the platform's core value."
+ * 02 Impact: "Users lost context moving between steps, producing a broken end-to-end experience."
+ *    Why: "A platform that can't carry context across its own workflow can't be trusted with a business's decisions."
+ * 03 Impact: "Delays and reduced agility in decision-making for the people actually making decisions."
+ *    Why: "The platform's promise was self-serve insight; this dependency broke that promise at the last mile."
+ * 04 Impact: "AI functioned as an add-on rather than a core part of the experience."
+ *    Why: "Bolted-on AI rarely gets used; it needed to live inside the workflows people already had."
+ * 05 Impact: "Reduced confidence in AI outputs limited adoption of the platform's core differentiator."
+ *    Why: "Trust is the gate to adoption; an unexplainable AI is an unused AI in enterprise settings."
+ * 06 Impact: "Difficult to build or customize dashboards without technical knowledge or prior experience."
+ *    Why: "Complexity shown too early reads as difficulty, even when the underlying task is simple."
+ */
+const PROBLEM_THEMES: ProblemTheme[] = [
+  {
+    n: "01",
+    theme: "Speed",
+    summary: "Manual metric stitching and disconnected steps slowed down insight generation and broke context mid-flow.",
+    items: [
+      {
+        n: "01",
+        icon: Clock,
+        title: "Manual & inefficient metric creation",
+        problem: "Data teams spent significant time manually defining and stitching metrics instead of focusing on deeper analysis.",
+        opportunity: "AI-assisted metric creation (solution pillar 01)",
+      },
+      {
+        n: "02",
+        icon: Network,
+        title: "Fragmented data-to-decision workflow",
+        problem: "The journey from data onboarding to metric creation to dashboard building was disconnected across multiple steps.",
+        opportunity: "A single connected flow, restructured through the information architecture",
+      },
+    ],
+  },
+  {
+    n: "02",
+    theme: "Trust",
+    summary: "AI felt bolted on rather than embedded, and black-box responses left users unable to verify how numbers were derived.",
+    items: [
+      {
+        n: "04",
+        icon: Sparkles,
+        title: "Limited AI integration in core workflows",
+        problem: "AI capabilities existed but weren't embedded into metric creation or dashboard generation.",
+        opportunity: "AI-assisted metric creation & conversational data exploration (pillars 01–02)",
+      },
+      {
+        n: "05",
+        icon: ShieldCheck,
+        title: "Low trust in AI-generated insights",
+        problem: "Users lacked visibility into how metrics and insights were generated such as sources, logic, transformations.",
+        opportunity: "\u201cAI must be explainable and actionable\u201d (design principle 01)",
+      },
+    ],
+  },
+  {
+    n: "03",
+    theme: "Access / Self-serve",
+    summary: "Upfront complexity and one-size-fits-all entry points kept business stakeholders dependent on technical teams.",
+    items: [
+      {
+        n: "03",
+        icon: UserCog,
+        title: "High dependency on technical teams",
+        problem: "Business stakeholders and executives relied heavily on data teams to generate reports and dashboards.",
+        opportunity: "Role-based onboarding & access control (solution pillar 04)",
+      },
+      {
+        n: "06",
+        icon: Layers,
+        title: "Cognitive overload in dashboard creation",
+        problem: "Dashboard creation exposed too much complexity upfront, before users had context to use it.",
+        opportunity: "Progressive disclosure & flexible dashboard filtering (principle 04, pillar 03)",
+      },
+    ],
+  },
 ];
 
 const OWNERSHIP = { owned: "Owned", led: "Led", contributed: "Contributed", shared: "Shared with team" } as const;
@@ -95,15 +195,22 @@ interface Contribution {
   outcome: string;
 }
 
+/*
+ * Merged unique facts from the removed RoleSection (ROLE_ITEMS) so no context is lost:
+ * - Metric creation experience: enhanced basic and composite metric configuration (merged into AI & metric creation).
+ * - User onboarding & role-based setup: differentiated BI users and admin users for structured org setup (merged into Information architecture).
+ * - Visual design & theming: dashboard themes for visual consistency across data-heavy interfaces (merged into Design systems).
+ */
 const MY_CONTRIBUTION: Contribution[] = [
   { category: "Product discovery", icon: Compass, level: OWNERSHIP.contributed, detail: "Worked with the founder, product owners, and principal designer to translate business goals into design requirements and constraints.", outcome: "Aligned design decisions with technical feasibility before any screen was drawn." },
   { category: "UX strategy", icon: Target, level: OWNERSHIP.led, detail: "Defined the design principles that guided metric creation, AI interaction, and dashboard experience across the platform.", outcome: "Gave the wider team a shared decision-making framework, not just a visual style." },
-  { category: "Information architecture", icon: Network, level: OWNERSHIP.contributed, detail: "Contributed to restructuring the platform into a modular onboard → define → visualize → share flow, alongside the principal designer.", outcome: "Reduced context-switching across what had been a fragmented, multi-step journey." },
-  { category: "AI experience design", icon: Sparkles, level: OWNERSHIP.led, detail: "Owned the conversational, AI-assisted metric creation feature end to end, from interaction model to explainability pattern.", outcome: "Directly targeted faster metric creation without losing precision [NEEDS SOURCE: 3–4× baseline & measurement]." },
+  { category: "Information architecture", icon: Network, level: OWNERSHIP.contributed, detail: "Contributed to restructuring the modular onboard → define → visualize → share flow and role-based onboarding differentiating BI and admin users.", outcome: "Reduced context-switching and gave each role a structured setup path." },
+  { category: "AI & metric creation", icon: Sparkles, level: OWNERSHIP.led, detail: "Owned conversational AI-assisted metric creation end to end (interaction model to explainability) and simplified basic and composite metric configuration.", outcome: "Targeted faster metric creation without sacrificing precision [NEEDS SOURCE: 3–4× baseline & measurement]." },
   { category: "Dashboard experience", icon: BarChart3, level: OWNERSHIP.owned, detail: "Owned dashboard customization and the real-time filtering system: dropdowns, text, number, and date-based conditions.", outcome: "Turned static dashboards into a self-serve exploration tool for non-technical users." },
-  { category: "Design systems", icon: Boxes, level: OWNERSHIP.contributed, detail: "Designed dashboard theming and contributed component patterns to the shared system layer: cards, charts, and role-based states.", outcome: "Fed into a shared component library across core platform surfaces [NEEDS SOURCE: confirm reuse across 3 surfaces]." },
-  { category: "Cross-functional collaboration", icon: Handshake, level: OWNERSHIP.shared, detail: "Worked closely with product, engineering, and data teams throughout to ensure feasibility of AI-driven workflows.", outcome: "Kept design decisions grounded in what was actually shippable within the 6-month timeline." },
-  { category: "Developer handoff", icon: GitBranch, level: OWNERSHIP.contributed, detail: "Documented interaction states, permission logic, and component behavior for engineering handoff on owned workflows.", outcome: "Reduced back-and-forth during implementation of the metric creation and dashboard flows." },
+  { category: "Design systems & theming", icon: Boxes, level: OWNERSHIP.contributed, detail: "Designed dashboard theming for visual consistency across data-heavy interfaces and contributed card, chart, and role-based state patterns.", outcome: "Fed into a shared component library across core platform surfaces [NEEDS SOURCE: confirm reuse across 3 surfaces]." },
+  { category: "Cross-functional collaboration", icon: Handshake, level: OWNERSHIP.shared, detail: "Worked closely with product, engineering, and data teams throughout to ensure feasibility of AI-driven workflows.", outcome: "Kept design decisions grounded in what was shippable within the 6-month timeline." },
+  // [NEEDS SOURCE: engineering feedback if claiming reduced back-and-forth]
+  { category: "Developer handoff", icon: GitBranch, level: OWNERSHIP.contributed, detail: "Documented interaction states, permission logic, and component behavior for engineering handoff on owned workflows.", outcome: "Aligned engineering implementation of metric creation and dashboard flows." },
 ];
 
 const LEVEL_STYLE: Record<string, { color: string; bg: string }> = {
@@ -112,16 +219,6 @@ const LEVEL_STYLE: Record<string, { color: string; bg: string }> = {
   [OWNERSHIP.contributed]: { color: COLORS.inkSoft, bg: COLORS.surface },
   [OWNERSHIP.shared]: { color: COLORS.muted, bg: COLORS.surface },
 };
-
-const ROLE_ITEMS = [
-  { title: "Product collaboration & requirement definition", detail: "Worked with the founder, product owners, and principal designer to align design decisions with business and technical constraints." },
-  { title: "Metric creation experience", detail: "Enhanced the metric creation flow for basic and composite metrics, simplifying complex configuration." },
-  { title: "Conversational metric creation (AI)", detail: "Led the design of an AI-driven feature for creating metrics instantly through conversational input." },
-  { title: "User onboarding & role-based setup", detail: "Designed onboarding that differentiates BI users and admin users for structured organization setup." },
-  { title: "Dashboard customization & controls", detail: "Built flexible filtering; dropdowns, text, number, and date-based inputs for dashboard views." },
-  { title: "Visual design & theming", detail: "Designed dashboard themes for visual consistency across data-heavy interfaces." },
-  { title: "Cross-functional collaboration", detail: "Worked closely with product, engineering, and data teams to ensure feasibility of AI-driven workflows." },
-];
 
 const PRINCIPLES = [
   { n: "01", icon: ShieldCheck, title: "AI must be explainable and actionable", detail: "Every AI-generated metric needed to clearly communicate how it was derived, so users could validate outputs and act with confidence.", implication: "Every AI surface ships with a visible reasoning trail, not just an output.", business: "Aimed to unlock enterprise adoption of AI features — the top blocker was trust, not capability [NEEDS SOURCE: adoption evidence]." },
@@ -141,6 +238,12 @@ const PILLARS = [
   { n: "04", title: "Role-based onboarding & access control", detail: "Structured, role-aware setup replacing a one-size-fits-all onboarding flow." },
 ];
 
+interface Shot {
+  src: string;
+  alt: string;
+  aspect?: string;
+}
+
 interface Workflow {
   tag: string;
   title: string;
@@ -151,6 +254,7 @@ interface Workflow {
   insight: string;
   icon: LucideIcon;
   decision: string;
+  caption?: string;
   shots?: Shot[];
 }
 
@@ -165,6 +269,7 @@ const WORKFLOWS: Workflow[] = [
     insight: "AI-assisted creation simplifies setup compared to traditional workflows, supporting time-based, categorical, and non-dimensional configurations.",
     icon: Sparkles,
     decision: "I considered replacing structured configuration with AI entirely, but kept both paths. Business users default to the conversational flow; analysts who need precise control fall back to the structured one. Neither path was allowed to feel like a fallback.",
+    caption: "What to notice: selecting the dataset structure and attributes, stepping through the manual metric wizard with a live data preview table, and generating a tabular result from a natural-language prompt with a save-as-metric action.",
     shots: [
       { src: "/projects/factweavers/factweavers-schema-management.png", alt: "FactWeavers entity selection screen for choosing the dataset structure and attributes a metric will be built on." },
       { src: "/projects/factweavers/factweavers-create-metrics.png", alt: "FactWeavers manual metric creation wizard on the Choose Entity step, with a data preview table and step indicator." },
@@ -181,6 +286,7 @@ const WORKFLOWS: Workflow[] = [
     insight: "Explainable AI (reasoning, data sources, and assumptions surfaced with every response) helped bridge the gap between data complexity and user understanding.",
     icon: MessageSquare,
     decision: "The alternative was a black-box answer with a confidence score. I chose to always show reasoning and sources instead: slower to read, but it's what made enterprise users willing to act on an AI-generated number.",
+    caption: "What to notice: Universal AI generating a top-clients chart directly from a natural-language question, paired with a save-as-metric modal exposing calculation logic, unit, default dimension, time context, and comparison settings.",
     shots: [
       { src: "/projects/factweavers/factweavers-universal-ai.png", alt: "FactWeavers Universal AI conversational analytics view generating a top-clients chart from a natural-language question." },
       { src: "/projects/factweavers/factweavers-save-as-metric.png", alt: "FactWeavers save-as-metric modal showing calculation logic, unit, default dimension, time context, and time comparison settings." },
@@ -196,6 +302,7 @@ const WORKFLOWS: Workflow[] = [
     insight: "Treating filtering as an interactive system, not a static configuration. Turned dashboards into dynamic exploration tools for both simple and advanced workflows.",
     icon: SlidersHorizontal,
     decision: "Real-time updates on every filter change felt magical in demos but strained performance at scale. I prioritized perceived performance, optimistic UI and progressive updates over guaranteeing instant recalculation on every dataset size.",
+    caption: "What to notice: the dataset panel inside the dashboard builder, mapping a department dropdown filter across multiple widgets, and the finished multi-chart dashboard view.",
     shots: [
       { src: "/projects/factweavers/factweavers-dashboard-builder.png", alt: "FactWeavers dashboard builder with the dataset panel open, showing a selected dataset and its attributes ready to add to the canvas." },
       { src: "/projects/factweavers/factweavers-filter-controls.png", alt: "FactWeavers filter control configuration panel, mapping a department dropdown filter to multiple dashboard widgets." },
@@ -212,6 +319,7 @@ const WORKFLOWS: Workflow[] = [
     insight: "Designing onboarding as a role-aware system rather than a linear flow aligned the platform with real-world team structures.",
     icon: UserCog,
     decision: "A single onboarding path was simpler to build, but it forced business users through steps meant for admins. I split entry points by role instead, accepting more upfront design and engineering work for a much shorter path to first value.",
+    caption: "What to notice: inviting teammates with explicit roles (BI user, Data Steward, Data Scientist, Data Engineer, Data Analyst, Data Admin), tracking pending status in user management, and connecting Amazon Redshift for admin setup.",
     shots: [
       { src: "/projects/factweavers/facweavers-onboarding-team.png", alt: "FactWeavers add-new-user dialog with a role dropdown listing BI user, Data Steward, Data Scientist, Data Engineer, Data Analyst, and Data Admin." },
       { src: "/projects/factweavers/factweavers-roles-permissions.png", alt: "FactWeavers user management table showing an invited teammate with their assigned role and pending status." },
@@ -284,7 +392,6 @@ const TOC = [
   { id: "overview", label: "Overview" },
   { id: "contribution", label: "My contribution" },
   { id: "problem", label: "The problem" },
-  { id: "role", label: "My role" },
   { id: "principles", label: "Design principles" },
   { id: "architecture", label: "Information architecture" },
   { id: "workflows", label: "Key workflows" },
@@ -317,14 +424,20 @@ function DotGrid() {
   );
 }
 
-interface Shot {
+/* Real product screenshot, presented cleanly no redraws, no device chrome */
+function ProductShot({
+  src,
+  alt,
+  aspect = "3024 / 1964",
+  priority = false,
+  sizes = "(max-width: 860px) 100vw, (max-width: 1200px) 90vw, 1100px",
+}: {
   src: string;
   alt: string;
   aspect?: string;
-}
-
-/* Real product screenshot, presented cleanly no redraws, no device chrome */
-function ProductShot({ src, alt, aspect = "3024 / 1964", priority = false }: { src: string; alt: string; aspect?: string; priority?: boolean }) {
+  priority?: boolean;
+  sizes?: string;
+}) {
   return (
     <div
       style={{
@@ -343,20 +456,31 @@ function ProductShot({ src, alt, aspect = "3024 / 1964", priority = false }: { s
         alt={alt}
         fill
         priority={priority}
-        sizes="(max-width: 860px) 100vw, (max-width: 1200px) 90vw, 1100px"
+        sizes={sizes}
         style={{ objectFit: "cover", objectPosition: "top left" }}
       />
     </div>
   );
 }
 
-function ProductGallery({ shots }: { shots: Shot[] }) {
+function ProductGallery({ shots, caption }: { shots: Shot[]; caption?: string }) {
   const cols = shots.length >= 3 ? 3 : shots.length;
+  const gallerySizes =
+    cols === 3
+      ? "(max-width: 600px) 100vw, (max-width: 900px) 50vw, 360px"
+      : "(max-width: 600px) 100vw, 540px";
   return (
-    <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 16 }} className="product-gallery">
-      {shots.map((s) => (
-        <ProductShot key={s.src} src={s.src} alt={s.alt} aspect={s.aspect} />
-      ))}
+    <figure style={{ margin: 0 }}>
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 16 }} className="product-gallery">
+        {shots.map((s) => (
+          <ProductShot key={s.src} src={s.src} alt={s.alt} aspect={s.aspect} sizes={gallerySizes} />
+        ))}
+      </div>
+      {caption && (
+        <figcaption style={{ fontFamily: fontBody, fontSize: 13, color: COLORS.muted, marginTop: 12, lineHeight: 1.55, maxWidth: 820 }}>
+          {caption}
+        </figcaption>
+      )}
       <style>{`
         @media (max-width: 900px) {
           .product-gallery { grid-template-columns: repeat(2, 1fr) !important; }
@@ -365,7 +489,7 @@ function ProductGallery({ shots }: { shots: Shot[] }) {
           .product-gallery { grid-template-columns: 1fr !important; }
         }
       `}</style>
-    </div>
+    </figure>
   );
 }
 
@@ -398,7 +522,12 @@ function CaseHero() {
             </div>
           </Reveal>
           <Reveal delay={140}>
-            <ProductShot src="/projects/factweavers/factweavers-hero.png" alt="FactWeavers Discover workspace showing an AI-generated container utilisation insight with a chart and top-clients breakdown." priority />
+            <figure style={{ margin: 0 }}>
+              <ProductShot src="/projects/factweavers/factweavers-hero.png" alt="FactWeavers Discover workspace showing an AI-generated container utilisation insight with a chart and top-clients breakdown." priority />
+              <figcaption style={{ fontFamily: fontBody, fontSize: 12.5, color: COLORS.muted, marginTop: 10, lineHeight: 1.5 }}>
+                Discover workspace: AI-generated container utilisation insight paired with a trend chart and top-clients breakdown.
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
 
@@ -411,6 +540,26 @@ function CaseHero() {
             ))}
           </div>
         </Reveal>
+
+        <Reveal delay={260} style={{ marginTop: 28 }}>
+          <div style={{ background: COLORS.white, border: `1px solid ${COLORS.border}`, borderRadius: 14, padding: "22px 24px" }}>
+            <div style={{ fontFamily: fontMono, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.06em", color: COLORS.accent, marginBottom: 14 }}>
+              TL;DR · At a glance
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10 }}>
+              {TLDR_ITEMS.map((item) => (
+                <div key={item.label} style={{ display: "grid", gridTemplateColumns: "92px 1fr", gap: 12, alignItems: "baseline" }} className="tldr-row">
+                  <span style={{ fontFamily: fontMono, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.04em", color: COLORS.muted }}>
+                    {item.label}
+                  </span>
+                  <p style={{ fontFamily: fontBody, fontSize: 14, lineHeight: 1.6, color: COLORS.inkSoft, margin: 0 }}>
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </Container>
       <style>{`
         @media (max-width: 860px) {
@@ -418,6 +567,9 @@ function CaseHero() {
         }
         @media (max-width: 760px) {
           .key-results-grid { grid-template-columns: 1fr !important; }
+        }
+        @media (max-width: 520px) {
+          .tldr-row { grid-template-columns: 1fr !important; gap: 4px !important; }
         }
       `}</style>
     </section>
@@ -434,7 +586,10 @@ function ProductPreview() {
     <section style={{ padding: "0 0 72px" }}>
       <Container>
         <Reveal>
-          <ProductGallery shots={shots} />
+          <ProductGallery
+            shots={shots}
+            caption="Guided onboarding sequence: organization setup hub (connect data, sample data, team, and LLM configuration), active Amazon Redshift and warehouse connectors, and post-import teammate prompt."
+          />
         </Reveal>
       </Container>
     </section>
@@ -482,7 +637,6 @@ function QuickOverview() {
                   <div style={{ fontFamily: fontMono, fontSize: 11.5, color: COLORS.muted, marginBottom: 4 }}>[NEEDS SOURCE: confirm team composition — header lists 4 designers, 3 roles listed here]</div>
                   {TEAM.map((t) => (
                     <div key={t} style={{ fontFamily: fontBody, fontSize: 14.5, color: t.includes("(me)") ? COLORS.accent : COLORS.inkSoft, fontWeight: t.includes("(me)") ? 500 : 400 }}>{t}</div>
-
                   ))}
                 </div>
               </div>
@@ -508,10 +662,12 @@ function QuickOverview() {
         </div>
 
         <Reveal delay={180} style={{ marginTop: 40 }}>
-          <ProductShot src="/projects/factweavers/factweavers-home-discover.png" alt="FactWeavers Discover / Insights Hub showing a catalog of metric cards with trend charts and AI summaries." />
-          <p style={{ fontFamily: fontBody, fontSize: 13, color: COLORS.muted, marginTop: 10 }}>
-            Discover: the entry point where users browse the existing metric and dashboard catalog before creating something new.
-          </p>
+          <figure style={{ margin: 0 }}>
+            <ProductShot src="/projects/factweavers/factweavers-home-discover.png" alt="FactWeavers Discover / Insights Hub showing a catalog of metric cards with trend charts and AI summaries." />
+            <figcaption style={{ fontFamily: fontBody, fontSize: 13, color: COLORS.muted, marginTop: 10 }}>
+              Discover: the entry point where users browse the existing metric and dashboard catalog before creating something new.
+            </figcaption>
+          </figure>
         </Reveal>
       </Container>
       <style>{`
@@ -578,83 +734,90 @@ function ContributionSection() {
 
 function ProblemSection() {
   return (
-    <section id="problem" style={{ padding: "72px 0", background: COLORS.surface, scrollMarginTop: 96 }}>
+    <section id="problem" style={{ padding: "72px 0", scrollMarginTop: 96 }}>
       <Container>
-        <SectionHeading eyebrow="The problem" title="Technically capable. Not seamless, not trustworthy." subtitle="The platform failed to deliver a cohesive data-to-decision experience. Six structural challenges limited usability, scalability, and adoption." maxWidth={680} />
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, marginTop: 44, background: COLORS.border, border: `1px solid ${COLORS.border}`, borderRadius: 14, overflow: "hidden" }} className="challenge-grid">
-          {CHALLENGES.map((c, i) => (
-            <Reveal delay={i * 60} key={c.n} style={{ background: COLORS.white, padding: "26px 28px" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 30, height: 30, borderRadius: 8, background: COLORS.accentSoft, flexShrink: 0 }}>
-                    <c.icon size={15} color={COLORS.accent} strokeWidth={1.75} />
-                  </span>
-                  <span style={{ fontFamily: fontMono, fontSize: 12, color: COLORS.muted }}>{c.n}</span>
-                </div>
+        <SectionHeading
+          eyebrow="The problem"
+          title="Technically capable. Not seamless, not trustworthy."
+          subtitle="Six structural challenges clustered around three systemic themes: speed, trust, and self-serve access."
+          maxWidth={680}
+        />
+
+        <Reveal delay={60} style={{ marginTop: 28 }}>
+          <div style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}`, borderRadius: 12, padding: "18px 20px" }}>
+            <div style={{ fontFamily: fontMono, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.accent, marginBottom: 6 }}>
+              How I identified these problems
+            </div>
+            <p style={{ fontFamily: fontBody, fontSize: 14, lineHeight: 1.6, color: COLORS.inkSoft, margin: 0 }}>
+              [NEEDS SOURCE: describe discovery method — interviews, usage data, stakeholder input, or audit]
+            </p>
+          </div>
+        </Reveal>
+
+        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 20, marginTop: 32 }}>
+          {PROBLEM_THEMES.map((group, gi) => (
+            <Reveal delay={gi * 70} key={group.theme} style={{ background: COLORS.white, border: `1px solid ${COLORS.border}`, borderRadius: 14, padding: "24px 26px" }}>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 12, flexWrap: "wrap", marginBottom: 8 }}>
+                <span style={{ fontFamily: fontMono, fontSize: 12, color: COLORS.accent }}>{group.n}</span>
+                <h3 style={{ fontFamily: fontDisplay, fontWeight: 500, fontSize: 18, color: COLORS.ink, margin: 0 }}>{group.theme}</h3>
               </div>
-              <h3 style={{ fontFamily: fontDisplay, fontWeight: 500, fontSize: 16.5, color: COLORS.ink, margin: "0 0 12px", lineHeight: 1.3 }}>{c.title}</h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                <div style={{ display: "grid", gridTemplateColumns: "62px 1fr", gap: 8 }}>
-                  <span style={{ fontFamily: fontMono, fontSize: 10.5, textTransform: "uppercase", letterSpacing: "0.04em", color: COLORS.muted, paddingTop: 1 }}>Problem</span>
-                  <p style={{ fontFamily: fontBody, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: 0 }}>{c.problem}</p>
-                </div>
-                <div style={{ display: "grid", gridTemplateColumns: "62px 1fr", gap: 8 }}>
-                  <span style={{ fontFamily: fontMono, fontSize: 10.5, textTransform: "uppercase", letterSpacing: "0.04em", color: COLORS.muted, paddingTop: 1 }}>Impact</span>
-                  <p style={{ fontFamily: fontBody, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: 0 }}>{c.impact}</p>
-                </div>
-                <div style={{ display: "grid", gridTemplateColumns: "62px 1fr", gap: 8 }}>
-                  <span style={{ fontFamily: fontMono, fontSize: 10.5, textTransform: "uppercase", letterSpacing: "0.04em", color: COLORS.accent, paddingTop: 1 }}>Why</span>
-                  <p style={{ fontFamily: fontBody, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: 0, fontStyle: "italic" }}>{c.why}</p>
-                </div>
-              </div>
-              <div style={{ marginTop: 14, paddingTop: 12, borderTop: `1px dashed ${COLORS.border}`, display: "flex", alignItems: "center", gap: 6 }}>
-                <ArrowRight size={12} color={COLORS.accent} />
-                <span style={{ fontFamily: fontBody, fontSize: 12.5, color: COLORS.accent }}>{c.opportunity}</span>
+              <p style={{ fontFamily: fontBody, fontSize: 14, lineHeight: 1.55, color: COLORS.muted, margin: "0 0 18px" }}>{group.summary}</p>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }} className="problem-theme-grid">
+                {group.items.map((c) => (
+                  <div key={c.n} style={{ background: COLORS.surface, borderRadius: 10, padding: "18px 18px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                    <div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
+                        <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 26, height: 26, borderRadius: 7, background: COLORS.accentSoft, flexShrink: 0 }}>
+                          <c.icon size={13} color={COLORS.accent} strokeWidth={1.75} />
+                        </span>
+                        <span style={{ fontFamily: fontMono, fontSize: 11, color: COLORS.muted }}>{c.n}</span>
+                        <h4 style={{ fontFamily: fontDisplay, fontWeight: 500, fontSize: 15, color: COLORS.ink, margin: 0, lineHeight: 1.3 }}>{c.title}</h4>
+                      </div>
+                      <p style={{ fontFamily: fontBody, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: 0 }}>{c.problem}</p>
+                    </div>
+                    <div style={{ marginTop: 12, paddingTop: 10, borderTop: `1px dashed ${COLORS.borderStrong}`, display: "flex", alignItems: "flex-start", gap: 6 }}>
+                      <ArrowRight size={12} color={COLORS.accent} style={{ marginTop: 3, flexShrink: 0 }} />
+                      <span style={{ fontFamily: fontBody, fontSize: 12.5, color: COLORS.accent, lineHeight: 1.45 }}>{c.opportunity}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </Reveal>
           ))}
         </div>
-        <Reveal delay={200} style={{ marginTop: 32, maxWidth: 680 }}>
-          <p style={{ fontFamily: fontBody, fontSize: 15.5, lineHeight: 1.6, color: COLORS.inkSoft, fontStyle: "italic" }}>
-            This wasn&apos;t a feature-level problem, it was a system-level challenge involving workflow
+
+        {/* Before screenshot placeholder slot (no fake image) */}
+        <Reveal delay={180} style={{ marginTop: 24 }}>
+          <div
+            style={{
+              border: `1px dashed ${COLORS.borderStrong}`,
+              borderRadius: 12,
+              background: COLORS.surface,
+              padding: "24px 22px",
+              display: "flex",
+              flexDirection: "column",
+              gap: 6,
+            }}
+          >
+            <div style={{ fontFamily: fontMono, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.muted }}>
+              Before state · Legacy workflow screenshot slot
+            </div>
+            <p style={{ fontFamily: fontBody, fontSize: 13.5, color: COLORS.inkSoft, margin: 0, lineHeight: 1.55 }}>
+              [NEEDS SOURCE: add legacy &ldquo;before&rdquo; UI screenshot showing the fragmented metric and dashboard workflow]
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={200} style={{ marginTop: 28, maxWidth: 680 }}>
+          <p style={{ fontFamily: fontBody, fontSize: 15.5, lineHeight: 1.6, color: COLORS.inkSoft, fontStyle: "italic", margin: 0 }}>
+            This wasn&apos;t a feature-level problem: it was a system-level challenge involving workflow
             fragmentation, trust in AI, and enabling fast, independent decision-making.
           </p>
         </Reveal>
       </Container>
       <style>{`
         @media (max-width: 700px) {
-          .challenge-grid { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Role                                                                  */
-/* ------------------------------------------------------------------ */
-
-function RoleSection() {
-  return (
-    <section id="role" style={{ padding: "72px 0", scrollMarginTop: 96 }}>
-      <Container>
-        <div style={{ display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 56 }} className="role-grid">
-          <SectionHeading eyebrow="My role" title="Where I focused, on a four-designer team" subtitle="I contributed to key platform workflows, how users create metrics, interact with AI, and customize dashboards." maxWidth={420} />
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            {ROLE_ITEMS.map((r, i) => (
-              <Reveal delay={i * 60} key={r.title} style={{ padding: "18px 0", borderTop: i === 0 ? "none" : `1px solid ${COLORS.border}` }}>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 4 }}>
-                  <h3 style={{ fontFamily: fontBody, fontWeight: 500, fontSize: 15, color: COLORS.ink, margin: 0 }}>{r.title}</h3>
-                  <p style={{ fontFamily: fontBody, fontSize: 14, lineHeight: 1.6, color: COLORS.muted, margin: 0 }}>{r.detail}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </Container>
-      <style>{`
-        @media (max-width: 860px) {
-          .role-grid { grid-template-columns: 1fr !important; }
+          .problem-theme-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </section>
@@ -694,7 +857,7 @@ function PrinciplesSection() {
         </div>
 
         <Reveal delay={120} style={{ marginTop: 40, borderRadius: 14, padding: "28px 32px", background: COLORS.white, border: `1px solid ${COLORS.border}` }}>
-          <div style={{ fontFamily: fontMono, fontSize: 11.5, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.muted, marginBottom: 8 }}>Solution four pillars</div>
+          <h3 style={{ fontFamily: fontMono, fontSize: 11.5, fontWeight: 400, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.muted, margin: "0 0 8px" }}>Solution four pillars</h3>
           <p style={{ fontFamily: fontBody, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "0 0 18px" }}>The five principles defined how I made design decisions; the four pillars below are the capabilities that shipped.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }} className="pillar-grid">
             {PILLARS.map((p) => (
@@ -722,7 +885,7 @@ function PrinciplesSection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Information architecture - interactive flow                          */
+/* Information architecture - before/after flow                         */
 /* ------------------------------------------------------------------ */
 
 function IAFlow() {
@@ -731,12 +894,31 @@ function IAFlow() {
     <section id="architecture" style={{ padding: "72px 0", scrollMarginTop: 96 }}>
       <Container>
         <SectionHeading eyebrow="Information architecture" title="A modular system, restructured for clear progression" subtitle="The existing platform had fragmented workflows and flows that assumed technical expertise. I restructured it into stages that reduce context switching." maxWidth={680} />
-        <Reveal delay={100} style={{ marginTop: 44 }}>
+
+        {/* Before / After flow comparison */}
+        <Reveal delay={80} style={{ marginTop: 36 }}>
+          <div style={{ border: `1px dashed ${COLORS.borderStrong}`, borderRadius: 12, background: COLORS.surface, padding: "18px 20px", marginBottom: 24 }}>
+            <div style={{ fontFamily: fontMono, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.muted, marginBottom: 6 }}>
+              Before · Fragmented workflow (placeholder)
+            </div>
+            <p style={{ fontFamily: fontBody, fontSize: 13.5, color: COLORS.inkSoft, margin: 0, lineHeight: 1.55 }}>
+              [NEEDS SOURCE: list or diagram the disconnected legacy steps prior to the IA restructure]
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={100}>
+          <div style={{ fontFamily: fontMono, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.accent, marginBottom: 12 }}>
+            After · Restructured four-stage flow
+          </div>
           <div style={{ display: "flex", alignItems: "stretch", gap: 4, overflowX: "auto" }} className="ia-rail">
             {IA_STAGES.map((s, i) => (
               <React.Fragment key={s}>
                 <button
+                  type="button"
+                  aria-pressed={active === i}
                   onClick={() => setActive(i)}
+                  className="ia-stage-btn"
                   style={{
                     flex: "1 0 160px",
                     textAlign: "left",
@@ -753,14 +935,15 @@ function IAFlow() {
                   <div style={{ fontFamily: fontBody, fontSize: 14, fontWeight: 500 }}>{s}</div>
                 </button>
                 {i < IA_STAGES.length - 1 && (
-                  <div style={{ display: "flex", alignItems: "center", color: COLORS.muted }}>
-                    <ArrowRight size={16} />
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", color: COLORS.muted, padding: "2px 0" }}>
+                    <ArrowRight size={16} className="ia-arrow-desktop" />
+                    <ArrowDown size={16} className="ia-arrow-mobile" />
                   </div>
                 )}
               </React.Fragment>
             ))}
           </div>
-          <div style={{ marginTop: 4, borderRadius: 10, background: COLORS.accentSoft, padding: "16px 20px", fontFamily: fontBody, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.6 }}>
+          <div style={{ marginTop: 8, borderRadius: 10, background: COLORS.accentSoft, padding: "16px 20px", fontFamily: fontBody, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.6 }}>
             {IA_DESCRIPTIONS[active]}
           </div>
           <div style={{ marginTop: 20, borderTop: `1px solid ${COLORS.border}`, paddingTop: 20 }}>
@@ -773,8 +956,12 @@ function IAFlow() {
         </Reveal>
       </Container>
       <style>{`
+        .ia-arrow-mobile { display: none; }
         @media (max-width: 700px) {
-          .ia-rail { flex-direction: column; }
+          .ia-rail { flex-direction: column; overflow-x: visible !important; }
+          .ia-stage-btn { flex: 1 0 auto !important; }
+          .ia-arrow-desktop { display: none !important; }
+          .ia-arrow-mobile { display: block !important; }
         }
       `}</style>
     </section>
@@ -782,10 +969,30 @@ function IAFlow() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Workflow sections - alternating layout                               */
+/* Workflow sections                                                    */
 /* ------------------------------------------------------------------ */
 
-
+function DesignDecisionSpotlight({ title, text }: { title: string; text: string }) {
+  return (
+    <div
+      style={{
+        background: COLORS.white,
+        border: `1px solid ${COLORS.borderStrong}`,
+        borderLeft: `4px solid ${COLORS.accent}`,
+        borderRadius: 12,
+        padding: "22px 24px",
+        boxShadow: "0 10px 28px -20px rgba(20,24,28,0.18)",
+      }}
+    >
+      <div style={{ display: "inline-block", fontFamily: fontMono, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.06em", color: COLORS.accent, background: COLORS.accentSoft, borderRadius: 5, padding: "4px 9px", marginBottom: 10 }}>
+        Design decision · {title}
+      </div>
+      <p style={{ fontFamily: fontBody, fontSize: 15, lineHeight: 1.65, color: COLORS.ink, fontWeight: 500, margin: 0 }}>
+        {text}
+      </p>
+    </div>
+  );
+}
 
 function WorkflowSection({ workflow, index }: { workflow: Workflow; index: number }) {
   return (
@@ -802,12 +1009,16 @@ function WorkflowSection({ workflow, index }: { workflow: Workflow; index: numbe
         </Reveal>
         {workflow.shots && workflow.shots.length > 0 && (
           <Reveal delay={100} style={{ marginBottom: 28 }}>
-            {workflow.shots.length === 1 ? <ProductShot src={workflow.shots[0].src} alt={workflow.shots[0].alt} /> : <ProductGallery shots={workflow.shots} />}
+            {workflow.shots.length === 1 ? (
+              <ProductShot src={workflow.shots[0].src} alt={workflow.shots[0].alt} />
+            ) : (
+              <ProductGallery shots={workflow.shots} caption={workflow.caption} />
+            )}
           </Reveal>
         )}
         {workflow.decision && (
           <Reveal delay={80}>
-            <Callout kind="decision" title={`Why this approach? ${workflow.title.toLowerCase()}`}>{workflow.decision}</Callout>
+            <DesignDecisionSpotlight title={`Why this approach? ${workflow.title.toLowerCase()}`} text={workflow.decision} />
           </Reveal>
         )}
       </Container>
@@ -824,12 +1035,6 @@ function WorkflowsSection() {
       {WORKFLOWS.map((w, i) => (
         <WorkflowSection workflow={w} index={i} key={w.title} />
       ))}
-      <style>{`
-        @media (max-width: 860px) {
-          .workflow-grid { grid-template-columns: 1fr !important; }
-          .workflow-grid > div { order: initial !important; }
-        }
-      `}</style>
     </section>
   );
 }
@@ -886,19 +1091,19 @@ function PermissionMatrixTable() {
       <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: fontBody, fontSize: 13.5 }}>
         <thead>
           <tr>
-            <th style={{ textAlign: "left", padding: "10px 12px", color: COLORS.muted, fontWeight: 500, fontSize: 12, borderBottom: `1px solid ${COLORS.border}` }}>Capability</th>
+            <th scope="col" style={{ textAlign: "left", padding: "10px 12px", color: COLORS.muted, fontWeight: 500, fontSize: 12, borderBottom: `1px solid ${COLORS.border}` }}>Capability</th>
             {PERMISSION_MATRIX.roles.map((r) => (
-              <th key={r} style={{ textAlign: "center", padding: "10px 12px", color: COLORS.muted, fontWeight: 500, fontSize: 12, borderBottom: `1px solid ${COLORS.border}` }}>{r}</th>
+              <th scope="col" key={r} style={{ textAlign: "center", padding: "10px 12px", color: COLORS.muted, fontWeight: 500, fontSize: 12, borderBottom: `1px solid ${COLORS.border}` }}>{r}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {PERMISSION_MATRIX.rows.map((row) => (
             <tr key={row.capability}>
-              <td style={{ padding: "10px 12px", color: COLORS.inkSoft, borderBottom: `1px solid ${COLORS.border}` }}>{row.capability}</td>
+              <th scope="row" style={{ textAlign: "left", fontWeight: 400, padding: "10px 12px", color: COLORS.inkSoft, borderBottom: `1px solid ${COLORS.border}` }}>{row.capability}</th>
               {row.access.map((has, i) => (
                 <td key={i} style={{ textAlign: "center", padding: "10px 12px", borderBottom: `1px solid ${COLORS.border}` }}>
-                  <span style={{ display: "inline-block", width: 18, height: 18, borderRadius: "50%", background: has ? COLORS.accentSoft : "transparent", color: COLORS.accent, lineHeight: "18px", fontSize: 12 }}>
+                  <span aria-label={has ? "Allowed" : "Not allowed"} style={{ display: "inline-block", width: 18, height: 18, borderRadius: "50%", background: has ? COLORS.accentSoft : "transparent", color: COLORS.accent, lineHeight: "18px", fontSize: 12 }}>
                     {has ? "✓" : "–"}
                   </span>
                 </td>
@@ -920,12 +1125,15 @@ function SystemDesignSection() {
         <Reveal delay={100} style={{ marginTop: 44 }}>
           <div style={{ fontFamily: fontMono, fontSize: 12, color: COLORS.accent, marginBottom: 12 }}>{SYSTEM_LAYERS[0].n} · {SYSTEM_LAYERS[0].title}</div>
           <p style={{ fontFamily: fontBody, fontSize: 15, lineHeight: 1.7, color: COLORS.inkSoft, maxWidth: 700, marginBottom: 20 }}>{SYSTEM_LAYERS[0].detail}</p>
-          <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
             {SYSTEM_LAYERS[0].tags.map((t) => <Pill key={t}>{t}</Pill>)}
           </div>
-          <div style={{ marginBottom: 28 }}>
-            <ProductShot src="/projects/factweavers/factweavers-design-system.png" alt="FactWeavers exported design system showing metric card variants, dashboard collection cards, and menu/button component states across default, hover, active, and focused states." aspect="8000 / 3085" />
-          </div>
+          <figure style={{ margin: "0 0 28px" }}>
+            <ProductShot src="/projects/factweavers/factweavers-design-system.png" alt="FactWeavers exported design system showing metric card variants, dashboard collection cards, and menu/button component states across default, hover, active, and focused states." aspect="7898 / 2948" />
+            <figcaption style={{ fontFamily: fontBody, fontSize: 13, color: COLORS.muted, marginTop: 10 }}>
+              Exported component library showing metric card variants, dashboard collection cards, and menu/button states across default, hover, active, and focused states.
+            </figcaption>
+          </figure>
           <CardAnatomy />
           <ul style={{ marginTop: 20, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 6 }}>
             {SYSTEM_LAYERS[0].impact.map((i) => (
@@ -937,7 +1145,7 @@ function SystemDesignSection() {
         <Reveal delay={100} style={{ marginTop: 64, borderTop: `1px solid ${COLORS.border}`, paddingTop: 48 }}>
           <div style={{ fontFamily: fontMono, fontSize: 12, color: COLORS.accent, marginBottom: 12 }}>{SYSTEM_LAYERS[1].n} · {SYSTEM_LAYERS[1].title}</div>
           <p style={{ fontFamily: fontBody, fontSize: 15, lineHeight: 1.7, color: COLORS.inkSoft, maxWidth: 700, marginBottom: 20 }}>{SYSTEM_LAYERS[1].detail}</p>
-          <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
             {SYSTEM_LAYERS[1].tags.map((t) => <Pill key={t}>{t}</Pill>)}
           </div>
           <div style={{ background: COLORS.white, border: `1px solid ${COLORS.border}`, borderRadius: 14, padding: 22 }}>
@@ -957,7 +1165,7 @@ function SystemDesignSection() {
         <Reveal delay={100} style={{ marginTop: 64, borderTop: `1px solid ${COLORS.border}`, paddingTop: 48 }}>
           <div style={{ fontFamily: fontMono, fontSize: 12, color: COLORS.accent, marginBottom: 12 }}>{SYSTEM_LAYERS[2].n} · {SYSTEM_LAYERS[2].title}</div>
           <p style={{ fontFamily: fontBody, fontSize: 15, lineHeight: 1.7, color: COLORS.inkSoft, maxWidth: 700, marginBottom: 20 }}>{SYSTEM_LAYERS[2].detail}</p>
-          <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
             {SYSTEM_LAYERS[2].tags.map((t) => <Pill key={t}>{t}</Pill>)}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }} className="chart-type-grid">
@@ -1102,16 +1310,12 @@ function LessonsSection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Next project (Coming soon) + Back to all work                        */
-/* ------------------------------------------------------------------ */
-
-/* ------------------------------------------------------------------ */
 /* Page                                                                  */
 /* ------------------------------------------------------------------ */
 
 export function FactWeaversCaseStudy() {
   return (
-    <div style={{ background: COLORS.bg, color: COLORS.ink, minHeight: "100vh", fontFamily: fontBody }}>
+    <main style={{ background: COLORS.bg, color: COLORS.ink, minHeight: "100vh", fontFamily: fontBody }}>
       <ReadingProgress />
       <CaseUtilityBar readingTime={META.readingTime} />
       <CaseHero />
@@ -1125,7 +1329,6 @@ export function FactWeaversCaseStudy() {
           <QuickOverview />
           <ContributionSection />
           <ProblemSection />
-          <RoleSection />
           <PrinciplesSection />
           <IAFlow />
           <WorkflowsSection />
@@ -1136,16 +1339,15 @@ export function FactWeaversCaseStudy() {
       </div>
 
       <LessonsSection />
-      {/* Universal AI already appears inside Workflow 02; disable the redundant "Coming soon" teaser card */}
-      <NextProjectCard title={NEXT_PROJECT.title} tag={NEXT_PROJECT.tag} status={NEXT_PROJECT.status} hideTeaser />
+      <NextProjectCard title={NEXT_PROJECT.title} tag={NEXT_PROJECT.tag} status={NEXT_PROJECT.status} hideTeaser={!SHOW_NEXT_PROJECT_TEASER} />
       <BackToTop />
 
       <style>{`
         @media (max-width: 980px) {
-          .body-grid { grid-template-columns: 1fr !important; }
+          .body-grid { grid-template-columns: 1fr !important; padding: 0 !important; }
           .toc-col { display: none; }
         }
       `}</style>
-    </div>
+    </main>
   );
 }
