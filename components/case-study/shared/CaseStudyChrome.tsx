@@ -59,7 +59,7 @@ export function CaseUtilityBar({ readingTime }: { readingTime: string }) {
       }}
     >
       <Container>
-        <nav style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 48 }}>
+        <nav aria-label="Case study navigation" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 48 }}>
           <Link href="/#work" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: fontBody, fontSize: 13.5, color: COLORS.inkSoft, textDecoration: "none" }}>
             <ArrowLeft size={15} /> Back to work
           </Link>
@@ -132,66 +132,72 @@ function CopyLinkButton() {
  * Ends every case study. If `href` is provided, the next project is real and
  * navigable via next/link. If it's omitted, the card renders a non-clickable
  * "Coming soon" state - never a link to a page that doesn't exist yet.
+ * Passing `hideTeaser` omits the teaser card (e.g. when the subject is already
+ * covered inside the current case study) while keeping the navigation footer.
  */
 export function NextProjectCard({
   title,
   tag,
   status,
   href,
+  hideTeaser = false,
 }: {
   title: string;
   tag: string;
   status?: string;
   href?: string;
+  hideTeaser?: boolean;
 }) {
   return (
-    <section style={{ padding: "80px 0" }}>
+    <section style={{ padding: hideTeaser ? "48px 0" : "80px 0" }}>
       <Container>
-        <Reveal
-          as={href ? Link : "div"}
-          href={href}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 24,
-            border: `1px solid ${COLORS.border}`,
-            borderRadius: 16,
-            padding: "36px 40px",
-            flexWrap: "wrap",
-            textDecoration: "none",
-            color: "inherit",
-            cursor: href ? "pointer" : "default",
-          }}
-        >
-          <div>
-            <div style={{ fontFamily: fontMono, fontSize: 12, color: COLORS.accent, marginBottom: 8 }}>Next project</div>
-            <h3 style={{ fontFamily: fontDisplay, fontWeight: 500, fontSize: 22, color: COLORS.ink, margin: "0 0 6px" }}>{title}</h3>
-            <p style={{ fontFamily: fontBody, fontSize: 13.5, color: COLORS.muted, margin: 0 }}>{tag}</p>
-          </div>
-          {href ? (
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: fontBody, fontSize: 14, fontWeight: 500, color: COLORS.ink }}>
-              View case study <ArrowUpRight size={15} />
-            </span>
-          ) : (
-            <span
-              style={{
-                fontFamily: fontMono,
-                fontSize: 11,
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-                color: COLORS.muted,
-                background: COLORS.surface,
-                border: `1px solid ${COLORS.border}`,
-                borderRadius: 6,
-                padding: "8px 14px",
-              }}
-            >
-              {status ?? "Coming soon"}
-            </span>
-          )}
-        </Reveal>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 40, flexWrap: "wrap", gap: 16 }}>
+        {!hideTeaser && (
+          <Reveal
+            as={href ? Link : "div"}
+            href={href}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 24,
+              border: `1px solid ${COLORS.border}`,
+              borderRadius: 16,
+              padding: "36px 40px",
+              flexWrap: "wrap",
+              textDecoration: "none",
+              color: "inherit",
+              cursor: href ? "pointer" : "default",
+            }}
+          >
+            <div>
+              <div style={{ fontFamily: fontMono, fontSize: 12, color: COLORS.accent, marginBottom: 8 }}>Next project</div>
+              <h3 style={{ fontFamily: fontDisplay, fontWeight: 500, fontSize: 22, color: COLORS.ink, margin: "0 0 6px" }}>{title}</h3>
+              <p style={{ fontFamily: fontBody, fontSize: 13.5, color: COLORS.muted, margin: 0 }}>{tag}</p>
+            </div>
+            {href ? (
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: fontBody, fontSize: 14, fontWeight: 500, color: COLORS.ink }}>
+                View case study <ArrowUpRight size={15} />
+              </span>
+            ) : (
+              <span
+                style={{
+                  fontFamily: fontMono,
+                  fontSize: 11,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.04em",
+                  color: COLORS.muted,
+                  background: COLORS.surface,
+                  border: `1px solid ${COLORS.border}`,
+                  borderRadius: 6,
+                  padding: "8px 14px",
+                }}
+              >
+                {status ?? "Coming soon"}
+              </span>
+            )}
+          </Reveal>
+        )}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: hideTeaser ? 0 : 40, flexWrap: "wrap", gap: 16 }}>
           <Link href="/#work" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: fontBody, fontSize: 14, color: COLORS.inkSoft, textDecoration: "none" }}>
             <ArrowLeft size={15} /> Back to all work
           </Link>
