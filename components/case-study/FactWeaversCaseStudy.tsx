@@ -44,15 +44,18 @@ const META = {
   role: "Product Designer",
   roleNote: "Data Systems & Analytics Experience",
   duration: "6 months",
-  team: "4 designers",
+  team: "4 designers", // [NEEDS SOURCE: confirm team composition — 4 designers vs 3 listed roles in TEAM]
   org: "Dbiz AI",
   readingTime: "11 min read",
 };
 
 const KEY_RESULTS = [
+  // [NEEDS SOURCE: baseline time & measurement method for 3–4× claim]
   { value: "3–4×", label: "Faster dashboard creation", note: "vs traditional workflows" },
+  // [NEEDS SOURCE: sample size, participant profile, & timing method for 20–30 min claim]
   { value: "20–30 min", label: "Average time to build a dashboard", note: "using the guided flow" },
-  { value: "↑ Trust", label: "In AI-generated insights", note: "through explainability" },
+  // [NEEDS SOURCE: replace qualitative label if trust survey/usability data is available; originally "↑ Trust"]
+  { value: "Qualitative", label: "Explainable AI outputs", note: "Reasoning, sources, and assumptions surfaced inline" },
 ];
 
 const TEAM = ["Junior Product Designer", "Product Designer (me)", "Principal Product Designer"];
@@ -96,9 +99,9 @@ const MY_CONTRIBUTION: Contribution[] = [
   { category: "Product discovery", icon: Compass, level: OWNERSHIP.contributed, detail: "Worked with the founder, product owners, and principal designer to translate business goals into design requirements and constraints.", outcome: "Aligned design decisions with technical feasibility before any screen was drawn." },
   { category: "UX strategy", icon: Target, level: OWNERSHIP.led, detail: "Defined the design principles that guided metric creation, AI interaction, and dashboard experience across the platform.", outcome: "Gave the wider team a shared decision-making framework, not just a visual style." },
   { category: "Information architecture", icon: Network, level: OWNERSHIP.contributed, detail: "Contributed to restructuring the platform into a modular onboard → define → visualize → share flow, alongside the principal designer.", outcome: "Reduced context-switching across what had been a fragmented, multi-step journey." },
-  { category: "AI experience design", icon: Sparkles, level: OWNERSHIP.led, detail: "Owned the conversational, AI-assisted metric creation feature end to end, from interaction model to explainability pattern.", outcome: "The feature most directly tied to the platform's 3–4× speed improvement." },
-  { category: "Dashboard experience", icon: BarChart3, level: OWNERSHIP.owned, detail: "Owned dashboard customization and the real-time filtering system; dropdowns, text, number, and date-based conditions.", outcome: "Turned static dashboards into a self-serve exploration tool for non-technical users." },
-  { category: "Design systems", icon: Boxes, level: OWNERSHIP.contributed, detail: "Designed dashboard theming and contributed component patterns to the shared system layer; cards, charts, and role-based states.", outcome: "Fed directly into a component library reused across three major platform surfaces." },
+  { category: "AI experience design", icon: Sparkles, level: OWNERSHIP.led, detail: "Owned the conversational, AI-assisted metric creation feature end to end, from interaction model to explainability pattern.", outcome: "Directly targeted faster metric creation without losing precision [NEEDS SOURCE: 3–4× baseline & measurement]." },
+  { category: "Dashboard experience", icon: BarChart3, level: OWNERSHIP.owned, detail: "Owned dashboard customization and the real-time filtering system: dropdowns, text, number, and date-based conditions.", outcome: "Turned static dashboards into a self-serve exploration tool for non-technical users." },
+  { category: "Design systems", icon: Boxes, level: OWNERSHIP.contributed, detail: "Designed dashboard theming and contributed component patterns to the shared system layer: cards, charts, and role-based states.", outcome: "Fed into a shared component library across core platform surfaces [NEEDS SOURCE: confirm reuse across 3 surfaces]." },
   { category: "Cross-functional collaboration", icon: Handshake, level: OWNERSHIP.shared, detail: "Worked closely with product, engineering, and data teams throughout to ensure feasibility of AI-driven workflows.", outcome: "Kept design decisions grounded in what was actually shippable within the 6-month timeline." },
   { category: "Developer handoff", icon: GitBranch, level: OWNERSHIP.contributed, detail: "Documented interaction states, permission logic, and component behavior for engineering handoff on owned workflows.", outcome: "Reduced back-and-forth during implementation of the metric creation and dashboard flows." },
 ];
@@ -121,11 +124,14 @@ const ROLE_ITEMS = [
 ];
 
 const PRINCIPLES = [
-  { n: "01", icon: ShieldCheck, title: "AI must be explainable and actionable", detail: "Every AI-generated metric needed to clearly communicate how it was derived, so users could validate outputs and act with confidence.", implication: "Every AI surface ships with a visible reasoning trail, not just an output.", business: "Higher enterprise adoption of AI features the top blocker was trust, not capability." },
-  { n: "02", icon: Layers, title: "From metric creation to insight in one flow", detail: "I designed a connected workflow so users move seamlessly from defining metrics to generating and visualizing insights.", implication: "Metric creation, exploration, and visualization share one continuous IA, not separate tools.", business: "Fewer drop-offs between steps that used to be handed off between teams." },
-  { n: "03", icon: Users, title: "Enable non-technical users without limiting power", detail: "Simplified interactions for business users, while retaining flexibility for advanced configuration.", implication: "Every guided flow has an escape hatch into advanced configuration.", business: "Widened the addressable user base beyond data teams without losing power users." },
-  { n: "04", icon: Boxes, title: "Progressive disclosure of complexity", detail: "Flows reveal complexity progressively, users start simple, and go deeper only when they need to.", implication: "Default views stay minimal; configuration surfaces expand on demand.", business: "Reduced onboarding drop-off caused by upfront complexity." },
-  { n: "05", icon: SlidersHorizontal, title: "Flexible & customizable exploration", detail: "Flexible filtering lets users tailor dashboards to their context without breaking system consistency.", implication: "Filtering is a first-class system, not a per-dashboard configuration option.", business: "Reduced one-off dashboard requests routed through data teams." },
+  { n: "01", icon: ShieldCheck, title: "AI must be explainable and actionable", detail: "Every AI-generated metric needed to clearly communicate how it was derived, so users could validate outputs and act with confidence.", implication: "Every AI surface ships with a visible reasoning trail, not just an output.", business: "Aimed to unlock enterprise adoption of AI features — the top blocker was trust, not capability [NEEDS SOURCE: adoption evidence]." },
+  // [NEEDS SOURCE: funnel drop-off telemetry if claiming measured reduction; originally "Fewer drop-offs between steps..."]
+  { n: "02", icon: Layers, title: "From metric creation to insight in one flow", detail: "I designed a connected workflow so users move seamlessly from defining metrics to generating and visualizing insights.", implication: "Metric creation, exploration, and visualization share one continuous IA, not separate tools.", business: "Connected steps that previously required handoffs between teams." },
+  // [NEEDS SOURCE: segment/user growth data if claiming widened addressable base; originally "Widened the addressable user base..."]
+  { n: "03", icon: Users, title: "Enable non-technical users without limiting power", detail: "Simplified interactions for business users, while retaining flexibility for advanced configuration.", implication: "Every guided flow has an escape hatch into advanced configuration.", business: "Supported non-technical business users without limiting power-user controls." },
+  { n: "04", icon: Boxes, title: "Progressive disclosure of complexity", detail: "Flows reveal complexity progressively: users start simple, and go deeper only when they need to.", implication: "Default views stay minimal; configuration surfaces expand on demand.", business: "Targeted lower onboarding drop-off caused by upfront complexity [NEEDS SOURCE: onboarding telemetry]." },
+  // [NEEDS SOURCE: request volume metrics if claiming fewer data-team tickets; originally "Reduced one-off dashboard requests..."]
+  { n: "05", icon: SlidersHorizontal, title: "Flexible & customizable exploration", detail: "Flexible filtering lets users tailor dashboards to their context without breaking system consistency.", implication: "Filtering is a first-class system, not a per-dashboard configuration option.", business: "Enabled self-serve dashboard adjustments instead of routing every change through data teams." },
 ];
 
 const PILLARS = [
@@ -156,7 +162,7 @@ const WORKFLOWS: Workflow[] = [
     steps: ["Select data entity", "Define logic", "Set dimensions", "Preview", "Publish"],
     aiSteps: ["Enter prompt", "Generate metric", "Review", "Configure", "Publish"],
     impact: "Reduced time and effort required to define metrics, enabling faster, self-serve analytics.",
-    insight: "AI-assisted creation reduces setup complexity and accelerates metric definition compared to traditional workflows; supporting time-based, categorical, and non-dimensional configurations.",
+    insight: "AI-assisted creation simplifies setup compared to traditional workflows, supporting time-based, categorical, and non-dimensional configurations.",
     icon: Sparkles,
     decision: "I considered replacing structured configuration with AI entirely, but kept both paths. Business users default to the conversational flow; analysts who need precise control fall back to the structured one. Neither path was allowed to feel like a fallback.",
     shots: [
@@ -172,7 +178,7 @@ const WORKFLOWS: Workflow[] = [
     steps: ["Ask query", "AI generates explainable insight", "Explore", "Refine", "Compare", "Apply to dashboard / decision"],
     aiSteps: null,
     impact: "Improved accessibility of insights and increased confidence in AI-driven outputs.",
-    insight: "Explainable AI: reasoning, data sources, and assumptions surfaced with every response - helped bridge the gap between data complexity and user understanding.",
+    insight: "Explainable AI (reasoning, data sources, and assumptions surfaced with every response) helped bridge the gap between data complexity and user understanding.",
     icon: MessageSquare,
     decision: "The alternative was a black-box answer with a confidence score. I chose to always show reasoning and sources instead: slower to read, but it's what made enterprise users willing to act on an AI-generated number.",
     shots: [
@@ -183,7 +189,7 @@ const WORKFLOWS: Workflow[] = [
   {
     tag: "Workflow 03",
     title: "Building & customizing dashboards",
-    intro: "Dashboard creation was redesigned to support flexible visualization and real-time customization.Users build with predefined components and refine views through dynamic filtering.",
+    intro: "Dashboard creation was redesigned to support flexible visualization and real-time customization. Users build with predefined components and refine views through dynamic filtering.",
     steps: ["Select dimension", "Choose condition (equals / contains / range)", "Define value or range", "Apply filter", "Dashboard updates in real time"],
     aiSteps: null,
     impact: "Reduced dependency on data teams, enabling faster, self-serve decision-making.",
@@ -203,7 +209,7 @@ const WORKFLOWS: Workflow[] = [
     steps: ["User entry", "Identify role", "Business / analyst / admin path", "Setup & configure", "Validate & publish"],
     aiSteps: null,
     impact: "Reduced onboarding friction, enabling faster adoption across business and technical teams.",
-    insight: "Designing onboarding as a role-aware system; rather than a linear flow - aligned the platform with real-world team structures.",
+    insight: "Designing onboarding as a role-aware system rather than a linear flow aligned the platform with real-world team structures.",
     icon: UserCog,
     decision: "A single onboarding path was simpler to build, but it forced business users through steps meant for admins. I split entry points by role instead, accepting more upfront design and engineering work for a much shorter path to first value.",
     shots: [
@@ -215,9 +221,12 @@ const WORKFLOWS: Workflow[] = [
 ];
 
 const SYSTEM_LAYERS = [
-  { n: "1", title: "Composable component library", detail: "Data-carrying primitives; cards, inputs, controls built to hold metrics, AI output, and interactive states within one consistent shell.", tags: ["Composable", "State-driven", "AI-aware zone"], impact: ["One shell resolved once, cutting repeated design effort across three major surfaces", "AI summary as a composable slot let engineering ship new AI-powered card variants without a design dependency", "Reduced new metric type implementation from multi-week design cycles to configuration decisions"] },
-  { n: "2", title: "Role-aware, permission-driven UI", detail: "Component behavior, action visibility, and information depth adapt by role, each persona sees exactly what they need, with no interface clutter.", tags: ["Role-aware", "Permission-driven", "Contextually adaptive"], impact: ["One adaptive system served three distinct personas, no duplicate interfaces, no parallel design tracks", "Surfacing the access model in the UI (not just backend logic) reduced onboarding confusion and support escalation", "Role-conditional rendering meant new features automatically inherited correct access behavior"] },
-  { n: "3", title: "Intent-mapped visualization system", detail: "A constrained set of chart types, readable at card scale and expandable to full screen, each mapped to a specific analytical intent.", tags: ["Intent-mapped", "Scale-adaptive", "Anomaly-aware"], impact: ["Constraining chart types to analytical intent prevented visualization sprawl and reduced misinterpretation", "Anomaly as a first-class data state meant engineers inherited exception handling from the system", "Same component served card-level scanning and deep analytical exploration, zero parallel implementations"] },
+  // [NEEDS SOURCE: confirm reuse across 3 platform surfaces & engineering lead-time change from multi-week cycles]
+  { n: "1", title: "Composable component library", detail: "Data-carrying primitives: cards, inputs, and controls built to hold metrics, AI output, and interactive states within one consistent shell.", tags: ["Composable", "State-driven", "AI-aware zone"], impact: ["One shell resolved once across core platform surfaces [NEEDS SOURCE: confirm 3 surfaces]", "AI summary as a composable slot let engineering ship new AI-powered card variants without a design dependency", "Moved new metric type additions toward reusable configuration slots [NEEDS SOURCE: multi-week design cycle baseline]"] },
+  // [NEEDS SOURCE: confirm onboarding confusion & support escalation reduction]
+  { n: "2", title: "Role-aware, permission-driven UI", detail: "Component behavior, action visibility, and information depth adapt by role so each persona sees what they need without interface clutter.", tags: ["Role-aware", "Permission-driven", "Contextually adaptive"], impact: ["One adaptive system served three distinct personas without duplicate interfaces or parallel design tracks", "Surfacing the access model in the UI (not just backend logic) clarified permissions upfront [NEEDS SOURCE: support escalation data]", "Role-conditional rendering meant new features inherited defined access behavior"] },
+  // [NEEDS SOURCE: confirm reduced misinterpretation observation]
+  { n: "3", title: "Intent-mapped visualization system", detail: "A constrained set of chart types, readable at card scale and expandable to full screen, each mapped to a specific analytical intent.", tags: ["Intent-mapped", "Scale-adaptive", "Anomaly-aware"], impact: ["Constraining chart types to analytical intent prevented visualization sprawl [NEEDS SOURCE: misinterpretation data]", "Anomaly as a first-class data state meant engineers inherited exception handling from the system", "Same component served card-level scanning and deep analytical exploration without parallel implementations"] },
 ];
 
 const PERMISSION_MATRIX = {
@@ -232,7 +241,7 @@ const PERMISSION_MATRIX = {
 
 const TRADEOFFS = [
   { n: "01", title: "Simplicity vs. flexibility", detail: "Simplified interfaces reduced onboarding friction but limited advanced use cases. I addressed this with progressive disclosure, guided workflows that unlock deeper configuration as needed." },
-  { n: "02", title: "AI automation vs. user control", detail: "Full automation accelerated workflows but reduced trust in high-stakes scenarios. I positioned AI as collaborative; offering suggestions and explainability while keeping users in control of final outputs." },
+  { n: "02", title: "AI automation vs. user control", detail: "Full automation accelerated workflows but reduced trust in high-stakes scenarios. I positioned AI as collaborative, offering suggestions and explainability while keeping users in control of final outputs." },
   { n: "03", title: "Standardization vs. customization", detail: "Strict standardization limited adaptability. I introduced reusable components combined with configurable filters and metrics, balancing consistency with flexibility." },
   { n: "04", title: "Guided experience vs. exploratory freedom", detail: "Guided flows improved onboarding but constrained experienced users. Entry points now transition from structured guidance to open-ended exploration." },
   { n: "05", title: "Performance vs. real-time interaction", detail: "Real-time interaction introduced performance constraints at scale. I prioritized perceived performance, optimized feedback loops and progressive updates over raw backend speed." },
@@ -449,7 +458,7 @@ function QuickOverview() {
                   FactWeavers is an AI-powered decision intelligence platform that transforms raw data into
                   structured metrics, dashboards, and actionable insights. Teams onboard data sources, define
                   metrics, and convert them into dynamic dashboards tracking performance across yearly, monthly,
-                  weekly, and real-time views will shared across internal teams and external clients.
+                  weekly, and real-time views shared across internal teams and external clients.
                 </p>
                 <p style={{ fontFamily: fontBody, fontSize: 16, lineHeight: 1.75, color: COLORS.inkSoft, margin: 0 }}>
                   At its core, an AI layer lets users interact with their data conversationally, asking
@@ -457,7 +466,7 @@ function QuickOverview() {
                   platform supports goal and target setting at the metric level.
                 </p>
                 <p style={{ fontFamily: fontBody, fontSize: 16, lineHeight: 1.75, color: COLORS.inkSoft, margin: 0 }}>
-                  While functionally robust, the experience lacked cohesion; workflows from onboarding to
+                  While functionally robust, the experience lacked cohesion: workflows from onboarding to
                   insight generation were fragmented, and AI wasn&apos;t deeply embedded into decision-making. This
                   project focused on transforming FactWeavers into a unified, AI-native system.
                 </p>
@@ -470,8 +479,10 @@ function QuickOverview() {
               <div>
                 <div style={{ fontFamily: fontMono, fontSize: 11.5, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.muted, marginBottom: 10 }}>Team</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <div style={{ fontFamily: fontMono, fontSize: 11.5, color: COLORS.muted, marginBottom: 4 }}>[NEEDS SOURCE: confirm team composition — header lists 4 designers, 3 roles listed here]</div>
                   {TEAM.map((t) => (
                     <div key={t} style={{ fontFamily: fontBody, fontSize: 14.5, color: t.includes("(me)") ? COLORS.accent : COLORS.inkSoft, fontWeight: t.includes("(me)") ? 500 : 400 }}>{t}</div>
+
                   ))}
                 </div>
               </div>
@@ -499,7 +510,7 @@ function QuickOverview() {
         <Reveal delay={180} style={{ marginTop: 40 }}>
           <ProductShot src="/projects/factweavers/factweavers-home-discover.png" alt="FactWeavers Discover / Insights Hub showing a catalog of metric cards with trend charts and AI summaries." />
           <p style={{ fontFamily: fontBody, fontSize: 13, color: COLORS.muted, marginTop: 10 }}>
-            Discover the entry point where users browse the existing metric and dashboard catalog before creating something new.
+            Discover: the entry point where users browse the existing metric and dashboard catalog before creating something new.
           </p>
         </Reveal>
       </Container>
@@ -683,7 +694,8 @@ function PrinciplesSection() {
         </div>
 
         <Reveal delay={120} style={{ marginTop: 40, borderRadius: 14, padding: "28px 32px", background: COLORS.white, border: `1px solid ${COLORS.border}` }}>
-          <div style={{ fontFamily: fontMono, fontSize: 11.5, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.muted, marginBottom: 16 }}>Solution four pillars</div>
+          <div style={{ fontFamily: fontMono, fontSize: 11.5, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.muted, marginBottom: 8 }}>Solution four pillars</div>
+          <p style={{ fontFamily: fontBody, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "0 0 18px" }}>The five principles defined how I made design decisions; the four pillars below are the capabilities that shipped.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }} className="pillar-grid">
             {PILLARS.map((p) => (
               <div key={p.n}>
@@ -754,7 +766,7 @@ function IAFlow() {
           <div style={{ marginTop: 20, borderTop: `1px solid ${COLORS.border}`, paddingTop: 20 }}>
             <div style={{ fontFamily: fontMono, fontSize: 11.5, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.muted, marginBottom: 6 }}>System layer</div>
             <p style={{ fontFamily: fontBody, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: 0, maxWidth: 640 }}>
-              A shared system layer; design system, themes, charts, and permissions runs beneath all four
+              A shared system layer (design system, themes, charts, and permissions) runs beneath all four
               stages, ensuring consistency, scalability, and alignment across every workflow.
             </p>
           </div>
@@ -1124,7 +1136,8 @@ export function FactWeaversCaseStudy() {
       </div>
 
       <LessonsSection />
-      <NextProjectCard title={NEXT_PROJECT.title} tag={NEXT_PROJECT.tag} status={NEXT_PROJECT.status} />
+      {/* Universal AI already appears inside Workflow 02; disable the redundant "Coming soon" teaser card */}
+      <NextProjectCard title={NEXT_PROJECT.title} tag={NEXT_PROJECT.tag} status={NEXT_PROJECT.status} hideTeaser />
       <BackToTop />
 
       <style>{`
