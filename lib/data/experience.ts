@@ -12,6 +12,14 @@ export const PROCESS_STEPS: ProcessStep[] = [
 
 export const EXPERIENCE_TIMELINE: Experience[] = [
   {
+    company: "IDEO Graphics",
+    role: "Design Lead; Experience Design",
+    location: "Kochi, Kerala",
+    duration: "Oct 26 – Present",
+    impact:
+      "Leading the design team towards a more mature UX process, with a stronger focus on research, experience strategy, and shipping high-quality products. Building and evolving design systems, hiring and developing design talent, and defining how product experiences should be structured, designed, and presented.",
+  },
+  {
     company: "DBiz AI",
     role: "Product Designer 2",
     location: "Kochi, Kerala",
