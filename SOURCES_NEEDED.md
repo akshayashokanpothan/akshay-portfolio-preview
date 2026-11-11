@@ -1,83 +1,71 @@
 # Sources Needed for FactWeavers Case Study (`/work/factweavers`)
 
-Every unverified metric, team count, discovery gap, and outcome claim on `/work/factweavers` is tracked below with a matching `[NEEDS SOURCE]` marker in code comments and/or visible preview placeholders. No numbers, baselines, or testimonials have been invented.
+Every unverified metric, team count, discovery gap, and outcome claim on `/work/factweavers` is tracked below and searchable via `NEEDS SOURCE` in [FactWeaversCaseStudy.tsx](components/case-study/FactWeaversCaseStudy.tsx). No numbers, baselines, timelines, or testimonials were invented.
 
 ---
 
-## 1. Hero Metrics & Headline Numbers
+## A. Visible `[NEEDS SOURCE]` Placeholders Currently Rendered on `/work/factweavers`
 
-1. **`3–4×` faster dashboard creation vs traditional workflows**
-   - **Where:** `KEY_RESULTS[0]` (`FactWeaversCaseStudy.tsx`), TL;DR outcome line
-   - **What is needed:** Legacy baseline time, measurement method (time-on-task study, pilot timing, or engineering/PM estimate), and sample details.
+1. **TL;DR outcome baseline & telemetry**
+   - **Placeholder on page:** `[NEEDS SOURCE: baseline & telemetry]` (Hero TL;DR `Outcome` row)
+   - **What is needed:** Baseline dashboard time, sample size, and adoption data backing `3–4×` and `20–30 min`.
 
-2. **`20–30 min` average time to build a dashboard using the guided flow**
-   - **Where:** `KEY_RESULTS[1]` (`FactWeaversCaseStudy.tsx`), TL;DR outcome line
-   - **What is needed:** Sample size, user profile (business user vs. analyst), and how completion time was recorded.
+2. **Team composition mismatch (`4 designers` vs. 3 listed roles)**
+   - **Placeholder on page:** `[NEEDS SOURCE: confirm team composition — 4 designers vs 3 listed]` (Overview → Team)
+   - **What is needed:** Confirm whether the team had 4 designers (and provide the 4th role/title) or 3 designers.
 
-3. **`↑ Trust` in AI-generated insights (replaced with `Qualitative · Trust via explainable AI`)**
-   - **Where:** `KEY_RESULTS[2]` (`FactWeaversCaseStudy.tsx`)
-   - **What is needed:** User testing feedback, trust rating/survey score, or customer quote if you want to present a measured lift; otherwise confirm keeping the qualitative label.
+3. **Problem discovery method**
+   - **Placeholder on page:** `[NEEDS SOURCE: describe discovery method — interviews, usage data, stakeholder input, or audit]` (The Problem → How I identified these problems)
+   - **What is needed:** Discovery methods used (interviews, analytics audit, stakeholder workshops, support logs) and scope.
 
----
+4. **Legacy "Before" product screenshot**
+   - **Placeholder on page:** `[NEEDS SOURCE: add legacy “before” UI screenshot]` (The Problem → Before state slot)
+   - **What is needed:** Pre-redesign screenshot showing the fragmented metric/dashboard workflow (or confirmation none is available).
 
-## 2. Team & Discovery Evidence
+5. **Enterprise AI adoption evidence**
+   - **Placeholder on page:** `[NEEDS SOURCE: adoption]` (Design Principles → Principle 01)
+   - **What is needed:** Adoption metrics, pilot feedback, or qualitative stakeholder confirmation (originally `"Higher enterprise adoption of AI features"`).
 
-4. **Team composition mismatch (`4 designers` vs. 3 listed roles)**
-   - **Where:** `META.team` (`"4 designers"`), `TEAM` array (`Junior Product Designer`, `Product Designer (me)`, `Principal Product Designer`), Overview Team block
-   - **What is needed:** Confirm whether the team had 4 designers (and supply the missing 4th role/title) or 3 designers.
+6. **Onboarding drop-off telemetry**
+   - **Placeholder on page:** `[NEEDS SOURCE: funnel]` (Design Principles → Principle 04)
+   - **What is needed:** Before/after onboarding completion data (originally `"Reduced onboarding drop-off"`).
 
-5. **Problem discovery method (`How I identified these problems`)**
-   - **Where:** `ProblemSection` (`FactWeaversCaseStudy.tsx`)
-   - **What is needed:** Concrete discovery methods used (e.g., stakeholder interviews, user interviews, product analytics audit, support ticket review, heuristic audit) and scope.
+7. **Legacy "Before" IA workflow steps**
+   - **Placeholder on page:** `[NEEDS SOURCE: list legacy steps before IA restructure]` (Information Architecture → Before placeholder)
+   - **What is needed:** Exact legacy steps prior to `Onboard → Define & create → Visualize → Share & act`.
 
-6. **Legacy "Before" product screenshot**
-   - **Where:** `ProblemSection` placeholder slot (`FactWeaversCaseStudy.tsx`)
-   - **What is needed:** Pre-redesign UI screenshot(s) illustrating the fragmented workflow (or confirmation that legacy visuals are unavailable).
-
-7. **Legacy "Before" workflow steps (IA comparison)**
-   - **Where:** `IAFlow` "Before" placeholder (`FactWeaversCaseStudy.tsx`)
-   - **What is needed:** Step-by-step description or diagram of the disconnected pre-redesign user journey to pair against `Onboard → Define & create → Visualize → Share & act`.
-
----
-
-## 3. Outcome & Impact Claims Requiring Evidence
-
-8. **`reused across three major platform surfaces` / `cutting repeated design effort across three major surfaces`**
-   - **Where:** `MY_CONTRIBUTION` (`Design systems`), `SYSTEM_LAYERS[0]` comment archive
-   - **What is needed:** Name the exact three surfaces (e.g., Discover, Metric Builder, Dashboard Builder, Universal AI) and confirm shared component reuse in production.
-
-9. **`Higher enterprise adoption of AI features`**
-   - **Where:** `PRINCIPLES[0]` (`FactWeaversCaseStudy.tsx`)
-   - **What is needed:** Adoption rate, pilot-to-production data, or stakeholder confirmation.
-
-10. **`Fewer drop-offs` & `Reduced onboarding drop-off`**
-    - **Where:** `PRINCIPLES[1]` comment/log, `PRINCIPLES[3]` (`FactWeaversCaseStudy.tsx`)
-    - **What is needed:** Onboarding or funnel completion telemetry before vs. after redesign (or confirm framing purely as design intent).
-
-11. **`Reduced one-off dashboard requests routed through data teams` & `Reduced dependency on data teams`**
-    - **Where:** `PRINCIPLES[4]`, `OUTCOME_SUMMARY`, `WORKFLOWS[2]` (`FactWeaversCaseStudy.tsx`)
-    - **What is needed:** Support/data-team request logs or customer feedback confirming self-serve shift.
-
-12. **`Reduced new metric type implementation from multi-week design cycles to configuration decisions`**
-    - **Where:** `SYSTEM_LAYERS[0]` comment archive (`FactWeaversCaseStudy.tsx`)
-    - **What is needed:** Engineering/PM confirmation of implementation lead time before vs. after the composable metric card shell.
-
-13. **`Reduced onboarding confusion and support escalation`**
-    - **Where:** `SYSTEM_LAYERS[1]` comment archive (`FactWeaversCaseStudy.tsx`)
-    - **What is needed:** Support escalation volume or customer onboarding notes confirming reduction.
-
-14. **`Prevented visualization sprawl and reduced misinterpretation` & `Reduced back-and-forth during implementation`**
-    - **Where:** `SYSTEM_LAYERS[2]` comment archive, `MY_CONTRIBUTION` (`Developer handoff`) comment archive
-    - **What is needed:** QA/usability observations or engineering handoff feedback (or keep purely as qualitative architectural rationale).
-
-15. **`Accelerated onboarding and activation`, `Widened the addressable user base`, & `Increased decision-making confidence`**
-    - **Where:** `PRINCIPLES[2]` comment archive, `IMPACT_CATEGORIES` (`FactWeaversCaseStudy.tsx`)
-    - **What is needed:** Activation data, user-segment growth evidence, or customer quotes (or keep framed as design capability).
+8. **Onboarding activation telemetry**
+   - **Placeholder on page:** `[NEEDS SOURCE: activation telemetry]` (Impact → Organization takeaway)
+   - **What is needed:** Activation rate/time-to-first-value data (originally `"Accelerated onboarding and activation"`).
 
 ---
 
-## 4. Visual Asset Verification Note
+## B. Tracked in Code Comments & Softened to Qualitative Copy
 
-16. **Duplicate screenshot file: `factweavers-hero.png` and `factweavers-home-discover.png`**
-    - **Where:** `CaseHero` and `QuickOverview` (`FactWeaversCaseStudy.tsx`)
-    - **Note:** Both files in `public/projects/factweavers/` are currently byte-identical (`3052×1992`, 494 KB). Confirm if you want to provide a distinct Discover catalog image for `factweavers-home-discover.png` later.
+9. **`3–4×` faster dashboard creation vs. traditional workflows** (`KEY_RESULTS[0]` + `MY_CONTRIBUTION` archive)
+   - **What is needed:** Legacy baseline duration and measurement methodology.
+
+10. **`20–30 min` average time to build a dashboard using guided flow** (`KEY_RESULTS[1]`)
+    - **What is needed:** Sample size, user profile (business user vs. analyst), and timing method.
+
+11. **`↑ Trust` in AI-generated insights** (`KEY_RESULTS[2]`, replaced with `"Qualitative · Explainable AI outputs"`)
+    - **What is needed:** Usability test trust rating or customer quote if you want to present a measured improvement; otherwise confirm keeping the qualitative label.
+
+12. **`Reused across three major platform surfaces` & `multi-week design cycles to configuration decisions`** (`SYSTEM_LAYERS[0]` archive + `MY_CONTRIBUTION` archive)
+    - **What is needed:** Name the exact three surfaces and confirm engineering implementation lead-time reduction.
+
+13. **`Reduced onboarding confusion and support escalation`** (`SYSTEM_LAYERS[1]` archive)
+    - **What is needed:** Support ticket/escalation count before vs. after role-aware UI changes.
+
+14. **`Prevented visualization sprawl and reduced misinterpretation`** (`SYSTEM_LAYERS[2]` archive)
+    - **What is needed:** Usability findings or QA observations supporting reduced misinterpretation.
+
+15. **`Fewer drop-offs`, `Widened the addressable user base`, `Reduced one-off dashboard requests`, & `Reduced back-and-forth during implementation`** (`PRINCIPLES` & `MY_CONTRIBUTION` archives)
+    - **What is needed:** Funnel metrics, segment growth data, request logs, or engineering handoff confirmation (softened to qualitative architectural intent on the page).
+
+---
+
+## C. Visual Asset Verification Note
+
+16. **Duplicate image file: `factweavers-hero.png` and `factweavers-home-discover.png`**
+    - **Note:** Both files in `public/projects/factweavers/` are currently byte-identical (`3052×1992`, 494 KB). Confirm if you want to swap in a distinct Discover catalog screenshot for `factweavers-home-discover.png` later.
